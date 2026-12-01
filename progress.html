@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My progress</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="pieces.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="progress.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body class="progress-page">
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt=""><span class="name">Chess Analyzer</span><span class="sep"></span><span class="ttl">My progress</span><span id="who"></span></div>
+    <div class="actions">
+      <label class="depth">Based on
+        <select id="range">
+          <option value="20">last 20 games</option>
+          <option value="50" selected>last 50 games</option>
+          <option value="0">all games</option>
+        </select>
+      </label>
+      <label class="depth">
+        <select id="tc">
+          <option value="">All time controls</option>
+          <option value="bullet">Bullet</option>
+          <option value="blitz">Blitz</option>
+          <option value="rapid">Rapid</option>
+          <option value="daily">Daily</option>
+        </select>
+      </label>
+      <button id="news-btn" class="news-btn" title="What's new"></button>
+    </div>
+  </header>
+
+  <main class="pg">
+    <div id="empty" hidden>
+      <div class="wl-hero">
+        <img src="mascot/happy.webp" alt="" width="160" height="160" class="wl-g">
+        <div class="wl-bubble"><b>Hi, I'm Gambit!</b><p>I'm your chess coach. Give me your games and I'll show you exactly what to work on.</p></div>
+      </div>
+      <div class="wl-steps">
+        <div class="wl-step on"><span>1</span><img src="mascot/normal-sm.webp" alt="" width="48" height="48"><div><b>Import your games</b><p>Your last 20 chess.com games, analyzed on your computer.</p></div><button class="primary" data-import>Import my games</button></div>
+        <div class="wl-step"><span>2</span><img src="mascot/think-sm.webp" alt="" width="48" height="48"><div><b>I find your patterns</b><p>Your Chess DNA, your weak spots, the openings that cost you points.</p></div></div>
+        <div class="wl-step"><span>3</span><img src="mascot/proud-sm.webp" alt="" width="48" height="48"><div><b>Train 5 minutes a day</b><p>Replay your own mistakes until they stick. Keep your streak alive!</p></div></div>
+      </div>
+      <p class="wl-or">Or finish a game on chess.com and click <b>Chess Review</b>.</p>
+    </div>
+
+    <div id="main-view" hidden>
+      <nav class="ptabs" id="ptabs">
+        <button data-v="coach" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+        <button data-v="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+        <button data-v="dna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-2 1-3.5 2.5-4.5M17 21c0-2-1-3.5-2.5-4.5M8.5 7h7M8.5 13h7"/></svg>Chess DNA</button>
+        <button data-v="tree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M6 9v12M18 3v4"/><circle cx="18" cy="7" r="0.5"/></svg>Openings</button>
+        <button data-v="scout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Scout</button>
+        <button data-v="trophies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8"/></svg>Trophies</button>
+        <button data-v="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Games</button>
+        <span class="ptabs-r"><button data-import class="ghost imp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Import past games</button></span>
+      </nav>
+
+      <!-- Home -->
+      <section id="v-coach">
+        <div id="home"></div>
+        <div class="intro">
+          <h1 id="hello">What to work on</h1>
+          <p id="basis" class="mut"></p>
+        </div>
+        <section class="weekly" id="weekly"></section>
+        <div class="coach-grid">
+          <div><div id="plan"></div></div>
+          <aside>
+            <section class="today" id="today"></section>
+            <section class="side-card goal" id="goal"></section>
+            <section class="side-card" id="repeats"></section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Insights -->
+      <section id="v-insights" hidden>
+        <div class="intro"><h1>Insights</h1><p class="mut" id="ins-basis"></p></div>
+        <div class="findings" id="findings"></div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="ins-block">
+          <div class="ib-h"><h2>Rating</h2><span class="mut" id="rating-note"></span></div>
+          <div class="chart" id="rating-chart"></div>
+        </div>
+
+        <div class="ins-block">
+          <div class="ib-h"><h2>Your openings</h2><span class="mut">Score = points won (win 1, draw ½)</span></div>
+          <div class="rep-cols"><div id="op-w"></div><div id="op-b"></div></div>
+        </div>
+
+        <div class="ins-grid">
+          <div class="ins-block"><div class="ib-h"><h2>Time of day</h2><span class="mut" id="tod-note"></span></div><div id="tod"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Day of the week</h2></div><div id="dow"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Against stronger and weaker players</h2></div><div id="opp"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>After a win, after a loss</h2></div><div id="tilt"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>How your games end</h2></div><div id="ends"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Game phases</h2><span class="mut">Average accuracy</span></div><div id="phases"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Time controls</h2></div><div id="tcs"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Game length</h2></div><div id="len"></div></div>
+          <div class="ins-block"><div class="ib-h"><h2>Your rivals</h2><span class="mut">Opponents you met at least twice</span></div><div id="rivals"></div></div>
+        </div>
+
+        <div class="ins-block">
+          <div class="ib-h"><h2>Accuracy over time</h2><span class="mut" id="chart-note"></span></div>
+          <div class="chart" id="chart"></div>
+        </div>
+      </section>
+
+      <!-- Chess DNA -->
+      <section id="v-dna" hidden>
+        <div class="intro"><h1>Your Chess DNA</h1><p class="mut">Your style, measured on eight skills from your own games.</p></div>
+        <div id="dna-top"></div>
+        <div id="dna-details" class="dna-details"></div>
+      </section>
+
+      <!-- Opening tree -->
+      <section id="v-tree" hidden>
+        <div class="intro"><h1>Your openings, move by move</h1><p class="mut">Follow your own games and see exactly where you win and where you lose points.</p></div>
+        <section id="lessons" class="ol"></section>
+        <div id="tree" class="tree"></div>
+      </section>
+
+      <!-- Scout -->
+      <section id="v-scout" hidden>
+        <div class="intro"><h1>Scout your next opponent</h1><p class="mut">Enter a chess.com username: see their rating, their form, the openings they play and how to beat them.</p></div>
+        <form class="scout-form" id="scout-form"><input id="scout-user" placeholder="chess.com username" autocomplete="off" spellcheck="false"><button class="primary" type="submit">Scout</button></form>
+        <div id="scout-out"></div>
+      </section>
+
+      <!-- Trophies -->
+      <section id="v-trophies" hidden>
+        <div class="intro"><h1>Trophies</h1><p class="mut">Review games, train on your mistakes and keep your streak alive to unlock them. Each one is worth 50 XP.</p></div>
+        <div id="trophies"></div>
+      </section>
+
+      <!-- Games -->
+      <section id="v-games" hidden>
+        <div class="intro"><h1>Games</h1><p class="mut">Click a game to open its review.</p></div>
+        <table class="tbl click" id="games"></table>
+      </section>
+
+      <footer class="pg-foot">
+        <span>Your history and training progress are stored only on this computer.</span>
+        <button id="clear" class="ghost">Clear history</button>
+      </footer>
+    </div>
+
+    <!-- Trainer: replay your own mistakes -->
+    <div id="trainer" hidden>
+      <div class="tr-wrap">
+        <div class="tr-board">
+          <div class="board-box" id="tbox"><div class="board" id="tboard"></div></div>
+        </div>
+        <div class="tr-panel">
+          <div class="tr-top"><div class="tr-prog" id="tr-dots"></div><button id="tr-back" class="tr-quit" title="Back to training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Quit</button></div>
+          <div id="tr-body"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+
+  <dialog id="imp">
+    <div id="imp-form">
+      <h2>Import your chess.com games</h2>
+      <p class="mut">Chess Analyzer downloads your public game list from chess.com, then analyzes each game with Stockfish on this computer. Games already in your history are skipped.</p>
+      <label class="fld"><span>chess.com username</span><input id="imp-user" autocomplete="off" spellcheck="false" placeholder="your username"></label>
+      <div class="fld-row">
+        <label class="fld"><span>Games</span><select id="imp-n"><option value="20">Last 20</option><option value="50">Last 50</option><option value="100">Last 100</option><option value="250">Last 250</option><option value="500" selected>Last 500</option></select></label>
+        <label class="fld"><span>Type</span><select id="imp-kind"><option value="">All</option><option value="rapid">Rapid</option><option value="blitz">Blitz</option><option value="bullet">Bullet</option><option value="daily">Daily</option></select></label>
+      </div>
+      <p id="imp-err"></p>
+      <div class="dlg-actions"><button id="imp-cancel" class="ghost">Cancel</button><button id="imp-go" class="primary">Import and analyze</button></div>
+    </div>
+    <div id="imp-run" hidden>
+      <h2 id="imp-title">Analyzing your games</h2>
+      <div class="tr-bar"><i id="imp-fill"></i></div>
+      <p id="imp-status" class="mut"></p>
+      <p class="mut small">About 10 seconds per game. You can keep using your computer; keep this tab open.</p>
+      <div class="dlg-actions"><button id="imp-stop">Stop</button></div>
+    </div>
+  </dialog>
+  <iframe id="imp-frame" title="analysis" hidden></iframe>
+
+  <script type="module" src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Chess Analyzer - Ücretsiz Oyun Analizi"
+  },
+  "extDesc": {
+    "message": "chess.com oyunlarınız için ücretsiz analiz: doğruluk, her hamlenin değerlendirmesi, değerlendirme grafiği. Yerel Stockfish analizi."
+  }
+}

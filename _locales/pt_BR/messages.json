@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Chess Analyzer - Análise de partidas grátis"
+  },
+  "extDesc": {
+    "message": "Análise grátis das suas partidas do chess.com: precisão, cada lance classificado, gráfico de avaliação. Análise local com Stockfish."
+  }
+}

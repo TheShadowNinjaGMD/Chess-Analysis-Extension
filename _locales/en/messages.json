@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Chess Analyzer - Free Game Review"
+  },
+  "extDesc": {
+    "message": "Free game review for your chess.com games: accuracy, move classifications, evaluation graph. Analyzed locally with Stockfish."
+  }
+}

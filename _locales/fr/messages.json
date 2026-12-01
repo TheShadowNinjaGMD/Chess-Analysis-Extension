@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Chess Analyzer - Bilan de partie gratuit"
+  },
+  "extDesc": {
+    "message": "Bilan gratuit de vos parties chess.com : précision, classement de chaque coup, courbe d’évaluation. Analyse locale avec Stockfish."
+  }
+}
