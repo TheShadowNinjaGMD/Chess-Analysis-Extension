@@ -1,0 +1,46 @@
+:root { --bg: #0E1320; --panel: #151B29; --panel2: #111725; --soft: #1C2333; --soft-hi: #262E42; --txt: #E9ECF3; --mut: #A3ACBF; --dim: #8089A0; --acc: #EDBE4E; --acc-hi: #F6CD66; --on-acc: #1B1606; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 340px; background: var(--bg); color: var(--txt); font: 13.5px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; padding: 12px 14px 12px; }
+button { font: inherit; cursor: pointer; border: 0; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.pp-top { display: flex; align-items: center; justify-content: space-between; }
+.pp-brand { display: flex; align-items: center; gap: 8px; }
+.pp-brand img { width: 20px; height: 20px; border-radius: 5px; }
+.pp-brand b { font-size: 13.5px; }
+.chip { font-size: 11px; font-weight: 700; letter-spacing: .05em; border-radius: 999px; padding: 3px 9px; }
+.chip.pro { color: var(--acc); background: rgba(237, 190, 78, .14); }
+.chip.go { color: var(--on-acc); background: var(--acc); }
+.chip.go:hover { background: var(--acc-hi); }
+
+.pp-stage { display: flex; align-items: flex-end; gap: 4px; margin: 8px 0 10px -6px; }
+.pp-gambit { flex: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); animation: pop .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.pp-bubble { position: relative; flex: 1; background: var(--soft); border-radius: 16px 16px 16px 5px; padding: 11px 13px; margin-bottom: 14px; font-size: 13.5px; color: #D5DAE4; }
+.pp-bubble b { color: var(--txt); }
+@keyframes pop { from { transform: scale(.85) translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.pp-stats { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.pp-stats[hidden] { display: none; }
+.pp-stats > div { background: var(--panel); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pp-stats span { font-size: 11px; color: var(--dim); }
+.pp-stats b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-stats small { font-size: 11px; color: var(--dim); }
+.pp-stats .bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .08); margin-top: 5px; overflow: hidden; }
+.pp-stats .bar i { display: block; height: 100%; background: var(--acc); }
+
+.pp-actions { display: flex; flex-direction: column; gap: 6px; }
+.pp-actions button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--panel); color: var(--txt); transition: background .12s, transform .12s; }
+.pp-actions button:hover { background: var(--soft-hi); transform: translateY(-1px); }
+.pp-actions button > svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: rgba(255, 255, 255, .06); color: var(--mut); flex: none; }
+.pp-actions button span { display: flex; flex-direction: column; min-width: 0; }
+.pp-actions b { font-size: 14px; }
+.pp-actions small { font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-actions button.big { background: var(--acc); color: var(--on-acc); padding: 12px; }
+.pp-actions button.big:hover { background: var(--acc-hi); }
+.pp-actions button.big > svg { background: rgba(0, 0, 0, .12); color: var(--on-acc); }
+.pp-actions button.big small { color: rgba(27, 22, 6, .75); }
+
+.pp-foot { display: flex; justify-content: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--dim); }
+.pp-foot a { color: var(--mut); text-decoration: none; }
+.pp-foot a:hover { color: var(--txt); text-decoration: underline; }
